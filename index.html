@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculateur d’intérêts simples — Livret d’épargne</title>
+<style>
+:root{--bg:#F2E9E4;--card:#F2E9E4;--tx:#22223B;--mu:#4A4E69;--bd:#C9ADA7;--ac:#4A4E69;--acx:#F2E9E4;--hd:#C9ADA7;--g0:#C9ADA7;--g1:#9A8C98;--g2:#D8C4C0;--g3:#B9AAB5;--wr:#4A4E69;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root[data-theme="dark"]{--bg:#22223B;--card:#4A4E69;--tx:#F2E9E4;--mu:#F2E9E4;--bd:#9A8C98;--ac:#C9ADA7;--acx:#22223B;--hd:#9A8C98;--g0:#4A4E69;--g1:#9A8C98;--g2:#665A70;--g3:#756779;--wr:#F2E9E4;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1200px;margin:auto;padding:16px 20px}
+.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(800px 420px at 90% 0%,rgba(154,140,152,.28),transparent 65%),radial-gradient(700px 400px at 0% 100%,rgba(201,173,167,.38),transparent 65%)}
+.home .top{width:100%}.school{font-size:.9rem;font-weight:600;color:var(--mu)}
+.hi{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:820px;margin:auto;padding:24px 20px 48px}
+.bdg{display:inline-block;padding:5px 14px;border:1px solid var(--bd);border-radius:99px;font-size:.8rem}
+.hi h1{margin:20px 0 0;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;letter-spacing:-.02em}
+.quote{margin:30px 0 34px;padding:24px 28px;border-top:2px solid var(--bd);border-bottom:2px solid var(--bd);font:italic clamp(1.25rem,2.8vw,1.7rem)/1.5 Georgia,"Times New Roman",serif;color:var(--mu)}
+.cta{padding:14px 30px;border-radius:99px;font-weight:600;background:var(--ac);color:var(--acx);border-color:transparent;box-shadow:0 10px 26px rgba(34,34,59,.22)}
+button.cta{background:var(--ac);color:var(--acx)}
+.author{margin:34px 0 0;font-size:.85rem;color:var(--mu)}.author b{display:block;font-size:1.05rem;color:var(--tx)}
+.intro{text-align:center;padding:4px 0 8px}.intro h1{margin:12px 0 0;font-size:clamp(1.8rem,4.5vw,2.8rem);line-height:1.15;letter-spacing:-.02em}
+[hidden]{display:none!important}
+main{max-width:1200px;margin:0 auto;padding:0 20px 60px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:22px 24px;box-shadow:0 18px 50px rgba(40,39,38,.16)}
+h2{margin:0 0 10px;font-size:1.05rem}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+label{display:block;font-size:.8rem;color:var(--mu);margin-bottom:3px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;width:100%;min-width:0}
+input:disabled{opacity:.6}.f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.row{display:grid;gap:6px;align-items:end;margin-bottom:6px}.r2{grid-template-columns:1fr 90px 34px}.r3{grid-template-columns:1fr 1.4fr 60px 34px}.r4{grid-template-columns:1.1fr 1.5fr 1fr 1.1fr 34px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:var(--hd);color:var(--tx);padding:6px 12px}
+button.p{background:#4A4E69;color:#fff;border-color:transparent;font-weight:600}.x{padding:6px 0;color:var(--mu)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.kp{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.k{background:var(--hd);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;box-shadow:0 5px 16px rgba(40,39,38,.08)}.k b{display:block;font-size:1.3rem}.k span{font-size:.8rem;color:var(--mu)}.k.m{background:linear-gradient(145deg,#4A4E69,#9A8C98);color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(40,39,38,.20);padding:18px 20px}.k.m b{font-size:1.65rem;letter-spacing:.01em}.k.m span{color:inherit;opacity:.9}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--bd)}th{background:var(--hd);position:sticky;top:0}tbody tr:nth-child(odd):not(.c0):not(.c1):not(.c2):not(.c3):not(.fin){background:rgba(154,140,152,.09)}tbody tr:nth-child(even):not(.c0):not(.c1):not(.c2):not(.c3):not(.fin){background:rgba(242,233,228,.48)}
+th:first-child,td:first-child{text-align:left}td.l{text-align:left}tr.c0{background:var(--g0)}tr.c1{background:var(--g1)}tr.c2{background:var(--g2)}tr.c3{background:var(--g3)}
+tr.c0,tr.c1,tr.c2,tr.c3{font-weight:600}tr.fin td{font-weight:700;border-top:2px solid var(--tx)}tfoot td{font-weight:700;border-top:2px solid var(--tx)}
+.note{color:var(--mu);font-size:.85rem}.wr{color:var(--wr);font-size:.85rem;margin:6px 0 0}code{background:var(--hd);padding:1px 5px;border-radius:5px}
+@media(max-width:600px){.r4{grid-template-columns:1fr 1fr}.r4 .x{grid-column:span 2}}
+:root[data-theme="dark"] tbody tr:nth-child(even):not(.c0):not(.c1):not(.c2):not(.c3):not(.fin){background:rgba(34,34,59,.35)}
+/* Animations (désactivées si l’utilisateur réduit les mouvements) */
+@media (prefers-reduced-motion:no-preference){
+@keyframes apparition{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulsation{50%{box-shadow:0 10px 26px rgba(34,34,59,.22),0 0 0 10px rgba(154,140,152,.25)}}
+.hi>*,.intro>*,main>.card,main>.grid{animation:apparition .7s ease both}
+.hi>:nth-child(2),.intro>:nth-child(2){animation-delay:.15s}
+.hi>:nth-child(3),main>.card,main>.grid{animation-delay:.3s}
+.hi>:nth-child(4){animation:apparition .7s ease .45s both,pulsation 2.4s ease-in-out 1.4s 3}
+.hi>:nth-child(5){animation-delay:.6s}
+button{transition:transform .2s,filter .2s,background-color .3s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+}
+</style></head><body>
+<div class="home" id="accueil">
+<header class="top"><span class="school">École Nationale des Sciences de l’Informatique</span><button type="button" data-theme-toggle></button></header>
+<section class="hi"><span class="bdg">Livret d’épargne · Intérêts simples</span>
+<h1>Calculateur d’intérêts simples</h1>
+<blockquote class="quote">« Un compte d’épargne transforme la patience en capital : chaque dinar mis de côté aujourd’hui prépare la liberté financière de demain. »</blockquote>
+<button type="button" class="cta" id="go">Accéder au calculateur</button>
+<p class="author">Projet élaboré par<b>DRIDI NARIMEN</b></p></section>
+</div>
+<div id="calculateur" hidden>
+<header class="top"><button type="button" id="back">← Accueil</button><button type="button" data-theme-toggle></button></header>
+<main>
+<div class="intro"><span class="bdg">Livret d’épargne · Intérêts simples</span><h1>Vos intérêts, calculés au millime.</h1></div>
+<section class="card" id="calc"><h2>1 · Paramètres du livret</h2>
+<div class="f">
+<div><label>Date d’arrêté</label><input type="date" data-p="end"></div>
+<div><label>Base de calcul (jours)</label><select data-p="base"><option value="360">360</option><option value="365">365</option></select></div>
+<div><label>Impôt sur intérêts (%)</label><input type="number" step="0.1" min="0" max="100" data-p="tax"></div>
+<div><label>Capitalisation</label><select data-p="cap"><option value="3">Trimestrielle</option><option value="6">Semestrielle</option><option value="12">Annuelle</option><option value="0">Aucune</option></select></div>
+<div><label>Valeur versement espèces (+ jours)</label><input type="number" min="0" data-p="delayV"></div>
+<div><label>Valeur retrait espèces (− jours)</label><input type="number" min="0" data-p="delayR"></div>
+</div>
+<div class="bar"><button class="p" id="ex">Charger l’exemple</button><button id="nw">Nouveau calcul</button></div>
+</section>
+<div class="grid">
+<section class="card"><h2>2 · Taux d’intérêt annuels</h2><div id="rates"></div><button data-add="rates">+ Ajouter un taux</button>
+<p class="note">Chaque taux s’applique à partir de sa date d’effet. Un changement génère les lignes « Fin période » / « Début période ».</p></section>
+<section class="card"><h2>3 · Jours fériés</h2><div id="hol"></div><button data-add="hol">+ Ajouter un jour férié</button>
+<p class="note">Si la date de valeur d’un versement tombe sur un jour férié, elle est reportée au premier jour non férié (retrait : avancée).</p></section>
+</div>
+<section class="card"><h2>4 · Opérations</h2><div id="ops"></div><button data-add="ops">+ Ajouter une opération</button></section>
+<section class="card"><h2>5 · Résultats</h2><div class="kp" id="kp"></div><div id="wr"></div></section>
+<section class="card" id="tbl"><h2>Tableau de compte</h2><div class="tw" id="tb"></div>
+<p class="note">NC = capital × NjC · IC = NC × taux ÷ base · Impôt = IC × taux d’impôt · IC net = IC − impôt. L’IC net est capitalisé à chaque échéance ; en intérêts simples, les intérêts capitalisés ne produisent pas eux-mêmes d’intérêts. Arrondi au millime (au pair en cas d’égalité), donc un écart d’un millime avec un calcul manuel reste possible.</p></section>
+</main>
+</div>
+<script>
+const EX={base:360,tax:20,end:"2026-09-30",cap:3,delayV:7,delayR:7,
+rates:[{d:"2026-01-01",r:2.25},{d:"2026-09-01",r:2.5}],
+hol:[["2026-01-01","Jour de l’An",1],["2026-01-14","Révolution",1],["2026-03-20","Indépendance",1],["2026-04-09","Martyrs",1],["2026-05-01","Travail",1],["2026-07-25","République",1],["2026-08-13","Fête de la Femme",1],["2026-08-14","Aïd El Fitr",2],["2026-10-15","Évacuation",1]].map(h=>({d:h[0],n:h[1],nb:h[2]})),
+ops:[["2026-03-12","V",300],["2026-06-30","R",100],["2026-07-19","V",200],["2026-08-06","V",50],["2026-09-13","R",250]].map(o=>({d:o[0],t:o[1],a:o[2],m:false,dv:""}))};
+let S=null;try{S=JSON.parse(localStorage.getItem("isv1"))}catch(e){}
+if(!S||!S.ops)S=JSON.parse(JSON.stringify(EX));
+const save=()=>{try{localStorage.setItem("isv1",JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,"0");
+const toN=s=>Math.round(Date.parse(s+"T00:00:00Z")/864e5);
+const fD=n=>{const d=new Date(n*864e5);return p2(d.getUTCDate())+"/"+p2(d.getUTCMonth()+1)+"/"+d.getUTCFullYear()};
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
+const eom=(y,m)=>Math.round(Date.UTC(y,m,0)/864e5);
+const f=n=>(n/1000).toLocaleString("fr-FR",{minimumFractionDigits:3,maximumFractionDigits:3});
+function rd(n,d){let q=n/d;const t=(n%d)*2n;if(t>d||(t===d&&(q&1n)))q+=1n;return Number(q)}
+const TY={V:"Versement en espèces",R:"Retrait en espèces",VD:"Versement (valeur immédiate)",RD:"Retrait (valeur immédiate)"};
+function holSet(){const h=new Set();S.hol.forEach(x=>{if(x.d){const s=toN(x.d);for(let k=0;k<(+x.nb||1);k++)h.add(s+k)}});return h}
+function valueDate(o,h){const d=toN(o.d);if(o.m&&o.dv)return toN(o.dv);let v=d;
+ if(o.t==="V"){v=d+(+S.delayV||0);while(h.has(v))v++}else if(o.t==="R"){v=d-(+S.delayR||0);while(h.has(v))v--}return v}
+function calc(){
+ const base=+S.base,t100=Math.round(S.tax*100),end=S.end?toN(S.end):0,h=holSet(),warn=[];
+ const rates=S.rates.filter(r=>r.d&&r.r!=="").map(r=>({n:toN(r.d),r:+r.r})).sort((a,b)=>a.n-b.n);
+ const rateAt=n=>{let x=rates[0]?rates[0].r:0;for(const r of rates)if(r.n<=n)x=r.r;return x};
+ let ev=[];
+ S.ops.forEach((o,i)=>{if(!o.d||!(+o.a>0))return;const dv=valueDate(o,h);
+  if(dv>end){warn.push("Opération du "+fD(toN(o.d))+" ignorée : date de valeur ("+fD(dv)+") postérieure à l’arrêté.");return}
+  ev.push({k:0,i,dep:o.t[0]==="V",src:TY[o.t],dop:toN(o.d),dv,a:Math.round(o.a*1000)})});
+ if(!ev.length||!end)return{rows:[],warn,empty:1};
+ const st=Math.min(...ev.map(e=>e.dv));
+ if(+S.cap>0){const y0=new Date(st*864e5).getUTCFullYear(),y1=new Date(end*864e5).getUTCFullYear();
+  for(let y=y0;y<=y1;y++)for(let m=+S.cap;m<=12;m+=+S.cap){const n=eom(y,m);if(n>=st&&n<=end)ev.push({k:3,i:0,src:"Capitalisation IC",dop:n,dv:n,cap:1})}}
+ rates.slice(1).forEach(r=>{if(r.n-1>=st&&r.n<=end){ev.push({k:1,i:0,src:"Fin période",dop:r.n-1,dv:r.n-1});ev.push({k:2,i:0,src:"Début période",dop:r.n,dv:r.n})}});
+ ev.sort((a,b)=>a.dv-b.dv||a.k-b.k||a.i-b.i);
+ let P=0,Ic=0,pend=0,first=true,g=0;const rows=[],T={D:0,C:0,nj:0,nc:0,ic:0,imp:0,net:0};
+ ev.forEach((e,i)=>{
+  const nx=i+1<ev.length?ev[i+1].dv:end,r={src:e.src,dop:e.dop,dv:e.dv,D:0,C:0,cls:""};
+  if(e.k===0){if(e.dep){P+=e.a;r.C=e.a;if(first)r.src=e.src.replace("Versement","Versement initial")}else{P-=e.a;r.D=e.a}first=false}
+  else if(e.cap){r.C=pend;Ic+=pend;r.cap=pend;pend=0;r.cls="c"+(g++%4)}
+  r.SC=P+Ic;if(r.SC<0)warn.push("Solde négatif après l’opération du "+fD(e.dop)+" (retrait supérieur au solde).");
+  r.nj=nx-e.dv;r.tx=rateAt(e.dv);const B=Math.max(P,0);r.nc=B*r.nj;
+  if(r.nj>0&&B>0){const num=BigInt(B)*BigInt(r.nj)*BigInt(Math.round(r.tx*100)),den=BigInt(base)*10000n;
+   r.ic=rd(num,den);r.imp=rd(num*BigInt(t100),den*10000n);r.net=rd(num*BigInt(10000-t100),den*10000n);pend+=r.net;
+   T.ic+=r.ic;T.imp+=r.imp;T.net+=r.net}
+  T.D+=r.D;T.C+=r.C;T.nj+=r.nj;T.nc+=r.nc;rows.push(r)});
+ return{rows,T,warn,solde:P+Ic+pend,P,Ic,pend,end,base}}
+function render(){
+ const R=calc(),tb=$("#tb");$("#wr").innerHTML=R.warn.map(w=>`<p class="wr">⚠ ${w}</p>`).join("");
+ if(R.empty){$("#kp").innerHTML="";tb.innerHTML='<p class="note">Ajoutez au moins une opération (date, type, montant) et une date d’arrêté.</p>';return}
+ const T=R.T;
+ $("#kp").innerHTML=[["Solde final au "+fD(R.end),f(R.solde),1],["Intérêts bruts",f(T.ic)],["Impôt retenu ("+S.tax+" %)",f(T.imp)],["Intérêts nets",f(T.net)],["Capital net versé",f(R.P)],["Durée de calcul (jours)",T.nj]]
+  .map(k=>`<div class="k${k[2]?" m":""}"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+ const z=(v,c)=>v?f(v):"";
+ let h=`<table><thead><tr><th>Source</th><th>Dop</th><th>Dv</th><th>D</th><th>C</th><th>SC</th><th>NjC</th><th>TxC</th><th>NC</th><th>IC</th><th>TxImpC</th><th>ImpC</th><th>IC_net</th><th>Cap_IC</th></tr></thead><tbody>`;
+ R.rows.forEach(r=>{h+=`<tr class="${r.cls}"><td>${r.src}</td><td>${fD(r.dop)}</td><td>${fD(r.dv)}</td><td>${z(r.D)}</td><td>${z(r.C)}</td><td>${f(r.SC)}</td><td>${r.nj||""}</td><td>${r.nj?r.tx.toFixed(2)+" %":""}</td><td>${r.nj&&r.nc?f(r.nc):""}</td><td>${r.ic!=null?f(r.ic):""}</td><td>${r.ic!=null?(+S.tax).toFixed(2)+" %":""}</td><td>${r.ic!=null?f(r.imp):""}</td><td>${r.ic!=null?f(r.net):""}</td><td>${r.cap!=null?f(r.cap):""}</td></tr>`});
+ h+=`<tr class="fin"><td>Solde final${R.pend?" (intérêts courus inclus)":""}</td><td>${fD(R.end)}</td><td>${fD(R.end)}</td><td></td><td></td><td>${f(R.solde)}</td><td colspan="5"></td><td colspan="2"></td><td></td></tr></tbody>`;
+ h+=`<tfoot><tr><td>Total</td><td></td><td></td><td>${f(T.D)}</td><td>${f(T.C)}</td><td></td><td>${T.nj}</td><td></td><td>${f(T.nc)}</td><td>${f(T.ic)}</td><td></td><td>${f(T.imp)}</td><td>${f(T.net)}</td><td></td></tr></tfoot></table>`;
+ tb.innerHTML=h}
+function lists(){const h=new Set(),hs=holSet();
+ $("#rates").innerHTML=S.rates.map((r,i)=>`<div class="row r2"><div><label>À partir du</label><input type="date" data-l="rates" data-i="${i}" data-f="d" value="${r.d}"></div><div><label>Taux %</label><input type="number" step="0.01" data-l="rates" data-i="${i}" data-f="r" value="${r.r}"></div><button class="x" data-del="rates" data-i="${i}">✕</button></div>`).join("");
+ $("#hol").innerHTML=S.hol.map((r,i)=>`<div class="row r3"><div><label>Date</label><input type="date" data-l="hol" data-i="${i}" data-f="d" value="${r.d}"></div><div><label>Nom</label><input data-l="hol" data-i="${i}" data-f="n" value="${r.n}"></div><div><label>Jours</label><input type="number" min="1" data-l="hol" data-i="${i}" data-f="nb" value="${r.nb}"></div><button class="x" data-del="hol" data-i="${i}">✕</button></div>`).join("");
+ $("#ops").innerHTML=S.ops.map((o,i)=>{const dv=o.d?iso(valueDate(o,hs)):"";return `<div class="row r4"><div><label>Date opération</label><input type="date" data-l="ops" data-i="${i}" data-f="d" value="${o.d}"></div><div><label>Type</label><select data-l="ops" data-i="${i}" data-f="t">${Object.keys(TY).map(k=>`<option value="${k}"${k===o.t?" selected":""}>${TY[k]}</option>`).join("")}</select></div><div><label>Montant (DT)</label><input type="number" step="0.001" min="0" data-l="ops" data-i="${i}" data-f="a" value="${o.a}"></div><div><label>Date valeur <input type="checkbox" data-l="ops" data-i="${i}" data-f="m"${o.m?" checked":""} style="width:auto"> manuelle</label><input type="date" data-l="ops" data-i="${i}" data-f="dv" value="${o.m?o.dv:dv}"${o.m?"":" disabled"}></div><button class="x" data-del="ops" data-i="${i}">✕</button></div>`}).join("")}
+function params(){document.querySelectorAll("[data-p]").forEach(e=>e.value=S[e.dataset.p])}
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.dataset.p){S[t.dataset.p]=t.type==="number"||t.tagName==="SELECT"&&t.dataset.p!=="x"?(t.dataset.p==="end"?t.value:+t.value):t.value;if(t.dataset.p==="end")S.end=t.value}
+ else if(t.dataset.l){const o=S[t.dataset.l][t.dataset.i];o[t.dataset.f]=t.type==="checkbox"?t.checked:(t.type==="number"?(t.value===""?"":+t.value):t.value)}
+ else return;save();render()});
+document.addEventListener("change",e=>{if(e.target.dataset.l){if(e.target.dataset.f==="m"&&e.target.checked){const o=S.ops[e.target.dataset.i];o.dv=o.d?iso(valueDate({...o,m:false},holSet())):""}lists();render()}});
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.dataset.add){const a={rates:{d:"",r:""},hol:{d:"",n:"",nb:1},ops:{d:"",t:"V",a:"",m:false,dv:""}}[t.dataset.add];S[t.dataset.add].push(a);save();lists();render()}
+ else if(t.dataset.del){S[t.dataset.del].splice(t.dataset.i,1);save();lists();render()}
+ else if(t.id==="ex"){S=JSON.parse(JSON.stringify(EX));save();params();lists();render()}
+ else if(t.id==="nw"){S.ops=[];S.rates=[{d:"",r:""}];save();params();lists();render()}});
+// Navigation accueil / calculateur
+function view(){const c=location.hash==="#calculateur";$("#accueil").hidden=c;$("#calculateur").hidden=!c;scrollTo(0,0)}
+$("#go").addEventListener("click",()=>{location.hash="calculateur"});
+$("#back").addEventListener("click",()=>{location.hash=""});
+addEventListener("hashchange",view);
+// Thème : clair à chaque ouverture, sombre uniquement sur demande
+function theme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-theme-toggle]").forEach(b=>b.textContent=t==="dark"?"☀ Mode clair":"☾ Mode sombre")}
+document.querySelectorAll("[data-theme-toggle]").forEach(b=>b.addEventListener("click",()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark")));
+theme("light");view();
+params();lists();render();
+</script></body></html>

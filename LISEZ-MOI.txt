@@ -1,0 +1,14 @@
+CALCULATEUR D’INTÉRÊTS SIMPLES — LIVRET D’ÉPARGNE
+Projet élaboré par DRIDI NARIMEN — ENSI
+
+CONTENU
+- index.html : application web complète (HTML, CSS, JavaScript)
+- GUIDE_UTILISATION.pdf : guide avec page de couverture et instructions
+
+LANCEMENT
+Extraire le ZIP, puis ouvrir index.html avec Chrome, Edge ou Firefox.
+Aucune installation n'est nécessaire.
+
+IMPORTANT
+Les jours fériés doivent être renseignés dans l'application pour la période étudiée.
+Le résultat est une simulation pédagogique et doit être vérifié selon les règles bancaires applicables.
